@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 180 75% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 180 75% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 180 75% 45%;
+
+    --radius: 0.75rem;
+
+    /* Priority colors */
+    --priority-low: 45 90% 60%;
+    --priority-medium: 25 90% 60%;
+    --priority-high: 0 80% 65%;
+
+    /* Category colors */
+    --category-work: 210 70% 55%;
+    --category-study: 270 65% 60%;
+    --category-personal: 150 60% 55%;
+    --category-custom: 30 75% 60%;
+
+    /* Status colors */
+    --success: 145 70% 50%;
+    --warning: 38 92% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(180 75% 50%), hsl(180 75% 40%));
+    --gradient-card: linear-gradient(135deg, hsl(210 25% 12%), hsl(210 25% 10%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px hsl(210 30% 5% / 0.2);
+    --shadow-md: 0 4px 12px hsl(210 30% 5% / 0.3);
+    --shadow-lg: 0 8px 24px hsl(210 30% 5% / 0.4);
+    --shadow-glow: 0 0 20px hsl(180 75% 50% / 0.3);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 30% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 210 25% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 210 30% 10%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 180 75% 50%;
+    --primary-foreground: 210 30% 8%;
+
+    --secondary: 210 20% 20%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 210 20% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 180 75% 50%;
+    --accent-foreground: 210 30% 8%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 210 20% 20%;
+    --input: 210 20% 18%;
+    --ring: 180 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .task-card {
+    @apply bg-card border border-border rounded-xl p-4 shadow-sm;
+    background: var(--gradient-card);
+    transition: var(--transition-smooth);
+  }
+
+  .task-card:hover {
+    @apply border-primary/50;
+    box-shadow: var(--shadow-md), var(--shadow-glow);
+  }
+
+  .priority-low {
+    @apply text-[hsl(var(--priority-low))] bg-[hsl(var(--priority-low))]/10;
+  }
+
+  .priority-medium {
+    @apply text-[hsl(var(--priority-medium))] bg-[hsl(var(--priority-medium))]/10;
+  }
+
+  .priority-high {
+    @apply text-[hsl(var(--priority-high))] bg-[hsl(var(--priority-high))]/10;
+  }
+
+  .category-work {
+    @apply text-[hsl(var(--category-work))] bg-[hsl(var(--category-work))]/10;
+  }
+
+  .category-study {
+    @apply text-[hsl(var(--category-study))] bg-[hsl(var(--category-study))]/10;
+  }
+
+  .category-personal {
+    @apply text-[hsl(var(--category-personal))] bg-[hsl(var(--category-personal))]/10;
+  }
+
+  .category-custom {
+    @apply text-[hsl(var(--category-custom))] bg-[hsl(var(--category-custom))]/10;
+  }
+}
